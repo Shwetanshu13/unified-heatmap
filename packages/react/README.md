@@ -12,7 +12,7 @@ pnpm add @unified-heatmap/react
 
 ## Usage
 
-Pass the data from `@unified-heatmap/core` to the `<UnifiedHeatmap />` component. This component does **not** make any network calls and assumes you have already fetched the data (e.g. from your server-side API or static build).
+Pass the data fetched by [`@unified-heatmap/core`](../core) to the `<UnifiedHeatmap />` component. This component does **not** make any network calls and assumes you have already fetched the data securely (e.g. from your server-side API or static build).
 
 ```tsx
 import { UnifiedHeatmap } from '@unified-heatmap/react';

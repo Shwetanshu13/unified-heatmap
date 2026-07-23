@@ -33,6 +33,8 @@ async function fetchMyHeatmap() {
 }
 ```
 
+> **Note:** This package only handles data fetching. To actually render this data visually as a grid, pass the `result` to our sister package: [`@unified-heatmap/react`](../react).
+
 ## Stability & Supported Platforms
 
 | Platform | Adapter | Stability | Credentials | Notes |

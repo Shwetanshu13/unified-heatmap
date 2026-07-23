@@ -1,0 +1,30 @@
+{
+  "name": "@unified-heatmap/react",
+  "version": "0.1.0",
+  "description": "React component for rendering Unified Heatmap",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup src/index.tsx --format cjs,esm --dts",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "react": ">=16.8.0",
+    "react-dom": ">=16.8.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tsup": "^8.0.2",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0",
+    "@testing-library/react": "^14.2.2",
+    "jsdom": "^24.0.0"
+  },
+  "author": "",
+  "license": "MIT"
+}

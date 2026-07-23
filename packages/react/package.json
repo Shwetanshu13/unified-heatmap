@@ -1,7 +1,7 @@
 {
   "name": "@unified-heatmap/react",
-  "version": "0.1.0",
-  "description": "React component for rendering Unified Heatmap",
+  "version": "0.1.1",
+  "description": "React Components for Unified Heatmap",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",

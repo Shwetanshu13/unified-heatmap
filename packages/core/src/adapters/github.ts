@@ -37,8 +37,18 @@ export const githubAdapter: PlatformAdapter<GitHubCredentials> = {
   name: 'github',
   stability: 'stable',
   async fetchRaw(credentials, opts: GitHubAdapterOptions) {
-    if (!credentials.token || !credentials.username) {
-      throw new Error("GitHub adapter requires token and username in credentials");
+    if (!credentials.username) {
+      throw new Error("GitHub adapter requires username in credentials");
+    }
+
+    if (!credentials.token) {
+      // Fallback to HTML scraping
+      const res = await fetch(`https://github.com/users/${credentials.username}/contributions`);
+      if (!res.ok) {
+        throw new Error(`GitHub HTML fetch error: ${res.status} ${res.statusText}`);
+      }
+      const html = await res.text();
+      return { _htmlScraped: true, html };
     }
 
     const { from, to } = opts;
@@ -97,6 +107,37 @@ export const githubAdapter: PlatformAdapter<GitHubCredentials> = {
   },
 
   normalize(raw: any, opts: GitHubAdapterOptions): DayActivity[] {
+    if (raw && raw._htmlScraped) {
+      const html = raw.html;
+      const days: DayActivity[] = [];
+      const tdRegex = /<td[^>]*data-date="([^"]+)"[^>]*id="([^"]+)"[^>]*>/g;
+      let match;
+      const idToDate = new Map<string, string>();
+      while ((match = tdRegex.exec(html)) !== null) {
+        idToDate.set(match[2], match[1]);
+      }
+      
+      const ttRegex = /<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]+)<\/tool-tip>/g;
+      while ((match = ttRegex.exec(html)) !== null) {
+        const id = match[1];
+        const text = match[2];
+        const date = idToDate.get(id);
+        if (date) {
+          let count = 0;
+          if (!text.startsWith("No")) {
+            const numMatch = text.match(/^([\d,]+)/);
+            if (numMatch) {
+              count = parseInt(numMatch[1].replace(/,/g, ''), 10);
+            }
+          }
+          if (count > 0) {
+            days.push({ date, count });
+          }
+        }
+      }
+      return days;
+    }
+
     const timezone = opts.timezone || 'UTC';
     const dayMap = new Map<string, number>();
 

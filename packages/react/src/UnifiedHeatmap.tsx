@@ -88,14 +88,14 @@ export function UnifiedHeatmap({ data, labels, colorScale = DEFAULT_COLOR_SCALE 
                   ry={2}
                   tabIndex={0}
                   aria-label={tooltipText}
-                  onMouseEnter={(e) => {
-                    const rect = (e.target as SVGRectElement).getBoundingClientRect();
-                    setActiveCell({ x: rect.left + rect.width / 2, y: rect.top, text: tooltipText });
+                  onMouseEnter={() => {
+                    const x = weekIndex * (cellSize + cellGap);
+                    setActiveCell({ x: x + cellSize / 2, y: y, text: tooltipText });
                   }}
                   onMouseLeave={() => setActiveCell(null)}
-                  onFocus={(e) => {
-                    const rect = (e.target as SVGRectElement).getBoundingClientRect();
-                    setActiveCell({ x: rect.left + rect.width / 2, y: rect.top, text: tooltipText });
+                  onFocus={() => {
+                    const x = weekIndex * (cellSize + cellGap);
+                    setActiveCell({ x: x + cellSize / 2, y: y, text: tooltipText });
                   }}
                   onBlur={() => setActiveCell(null)}
                   style={{ outline: 'none', cursor: 'pointer', transition: 'fill 0.2s' }}
@@ -110,7 +110,7 @@ export function UnifiedHeatmap({ data, labels, colorScale = DEFAULT_COLOR_SCALE 
       {activeCell && (
         <div
           style={{
-            position: 'fixed',
+            position: 'absolute',
             top: activeCell.y - 8,
             left: activeCell.x,
             transform: 'translate(-50%, -100%)',
